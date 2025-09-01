@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+
+  /* Brand system */
+  --color-primary: #22d3ee;      /* cyan */
+  --color-accent:  #a78bfa;      /* violet */
+
+  /* Surfaces */
+  --color-bg:       #0b0f1a;     /* page background */
+  --color-surface:  #101826;     /* cards/panels */
+  --color-elevate:  #0f172a;     /* higher elevation */
+  --color-stroke:   #1f2937;
+
+  /* Text */
+  --color-fore:     #e5e7eb;
+  --color-muted:    #9ca3af;
+}
+
+:root { color-scheme: dark; }
+
+html, body, #root { height: 100%; }
+body {
+  @apply bg-bg text-fore font-sans antialiased;
+  background-image: radial-gradient(1200px 600px at 20% -10%, rgba(34,211,238,.15), transparent),
+                    radial-gradient(1200px 600px at 120% 110%, rgba(167,139,250,.12), transparent);
+}
+
+/* convenient utilities */
+.glass {
+  background: color-mix(in oklab, var(--color-surface) 92%, transparent);
+  @apply backdrop-blur-md border border-stroke/30;
+}
+.scroll-smooth { scroll-behavior: smooth; }
